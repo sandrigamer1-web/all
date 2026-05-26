@@ -1,0 +1,177 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0f172a;
+  color: white;
+  font-family: 'Noto Sans Georgian', sans-serif;
+}
+
+.header {
+  position: fixed;
+  width: 100%;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 20px 60px;
+}
+
+.logo {
+  color: orange;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.cart {
+  background: orange;
+  padding: 10px 15px;
+  border-radius: 10px;
+}
+
+.hero {
+  height: 100vh;
+
+  background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200');
+
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0,0,0,0.6);
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+}
+
+.hero-content h1 {
+  font-size: 70px;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 22px;
+  margin-bottom: 30px;
+}
+
+.hero-content button {
+  padding: 15px 40px;
+  border: none;
+  border-radius: 10px;
+
+  background: orange;
+  color: white;
+
+  cursor: pointer;
+}
+
+.menu {
+  padding: 100px 80px;
+}
+
+.menu h2 {
+  font-size: 42px;
+  margin-bottom: 40px;
+  color: orange;
+}
+
+.menu-container {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+
+  gap: 30px;
+}
+
+.card {
+  background: #1e293b;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.price {
+  color: orange;
+  margin: 15px 0;
+}
+
+.card button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: orange;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.cart-section {
+  padding: 100px 80px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+
+  background: #1e293b;
+
+  padding: 20px;
+  border-radius: 10px;
+
+  margin-bottom: 20px;
+}
+
+@media(max-width: 900px){
+
+  .navbar{
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .hero-content h1{
+    font-size: 40px;
+  }
+
+}

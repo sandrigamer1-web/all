@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ხინკლის გემო პლუსი | Premium Restaurant & Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="preloader" id="preloader">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <h2>ხინკლის გემო <span>პლუსი</span></h2>
+            <p>პრემიუმ ხარისხის გემო იტვირთება...</p>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">ხინკლის გემო <span>პლუსი</span></a>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-link-item active">მთავარი</a></li>
+                <li><a href="#about" class="nav-link-item">ჩვენს შესახებ</a></li>
+                <li><a href="#menu" class="nav-link-item">მენიუ</a></li>
+                <li><a href="#gallery" class="nav-link-item">გალერეა</a></li>
+                <li><a href="#reservation" class="nav-link-item">ჯავშანი</a></li>
+                <li><a href="#testimonials" class="nav-link-item">შეფასებები</a></li>
+                <li><a href="#contact" class="nav-link-item">კონტაქტი</a></li>
+                <li><button class="btn-admin-nav" onclick="openAdminModal()"><i class="fas fa-lock"></i> ადმინი</button></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="fav-trigger" onclick="toggleFavoritesModal()" title="რჩეულები">
+                    <i class="far fa-heart"></i>
+                    <span id="fav-badge" class="badge">0</span>
+                </div>
+                <div class="cart-trigger" onclick="toggleCartSidebar()" title="კალათა">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-badge" class="badge">0</span>
+                </div>
+                <div class="burger-menu" id="burger-menu" onclick="toggleMobileMenu()">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="hero-bg-carousel">
+            <div class="carousel-slide active" style="background-image: linear-gradient(rgba(0,0,0,0.65), rgba(11,12,16,1)), url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80');"></div>
+        </div>
+        <div class="container hero-wrapper">
+            <div class="hero-text animate-on-load">
+                <span class="hero-subtitle">კულინარიული ხელოვნება ბათუმში</span>
+                <h1>ტრადიციული ქართული ხასიათი <br><span class="gold-text">ახალი განზომილებით</span></h1>
+                <p>აღმოაჩინეთ უმაღლესი ხარისხის ინგრედიენტებითა და საუკუნოვანი რეცეპტებით შექმნილი პრემიუმ კერძები დახვეწილ, მდიდრულ ატმოსფეროში.</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-gold">აღმოაჩინე მენიუ</a>
+                    <a href="#reservation" class="btn btn-outline">მაგიდის დაჯავშნა</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="mouse"></div>
+            <span>ჩამოშალეთ</span>
+        </div>
+    </section>
+
+    <section id="about" class="about-section section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content" data-aos="fade-right">
+                    <span class="section-tag">ჩვენი მემკვიდრეობა</span>
+                    <h2 class="section-title">საიდან იწყება <br><span class="gold-text">ნამდვილი გემო?</span></h2>
+                    <p class="about-lead">რესტორანი „ხინკლის გემო პლუსი“ წარმოადგენს კულინარიულ ხიდს ძველ ქართულ ტრადიციებსა და თანამედროვე გასტრონომიულ ფუფუნებას შორის.</p>
+                    <p>ბათუმის ულამაზეს შუაგულში მდებარე ჩვენი სივრცე გთავაზობთ გარემოს, სადაც თითოეული დეტალი — ინტერიერიდან დაწყებული, კერძის მოწოდებით დასრულებული — ხელოვნების ნიმუშია. ჩვენი საფირმო ხინკალი მზადდება მთიულური ავთენტური მეთოდოლოგიით, სადაც ცომისა და ხორცის ბალანსი იდეალურ ნიშნულამდეა მიყვანილი.</p>
+                    <div class="about-features">
+                        <div class="feat-item"><i class="fas fa-certificate"></i> <span>100% ნატურალური პროდუქტი</span></div>
+                        <div class="feat-item"><i class="fas fa-crown"></i> <span>პრემიუმ მომსახურება</span></div>
+                    </div>
+                </div>
+                <div class="about-gallery" data-aos="fade-left">
+                    <div class="about-img-box img-1">
+                        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=80" alt="რესტორნის შიდა ხედი">
+                    </div>
+                    <div class="about-img-box img-2 glass-card">
+                        <h3>ბათუმი</h3>
+                        <p>რუსთაველის გამზირი 24, ზღვის სანაპიროსთან</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section section-padding">
+        <div class="container">
+            <div class="section-header-center">
+                <span class="section-tag">ონლაინ შეკვეთა</span>
+                <h2 class="section-title">გამოიკვლიეთ ჩვენი <span class="gold-text">მენიუ</span></h2>
+                <p>შეუკვეთეთ უგემრიელესი კერძები სახლიდან გაუსვლელად სწრაფი მიწოდების სერვისით.</p>
+            </div>
+
+            <div class="menu-filter-wrapper glass-card">
+                <div class="search-bar-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="menu-search-input" placeholder="მოძებნეთ თქვენთვის სასურველი კერძი..." oninput="handleMenuSearchAndFilter()">
+                </div>
+                <div class="category-tabs" id="category-tabs-container">
+                    </div>
+            </div>
+
+            <div class="menu-products-grid" id="menu-products-display">
+                </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery-section section-padding">
+        <div class="container">
+            <div class="section-header-center">
+                <span class="section-tag">ვიზუალური ესთეტიკა</span>
+                <h2 class="section-title">პრემიუმ <span class="gold-text">გალერეა</span></h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item item-wide"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Food 1"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=600&q=80" alt="Food 2"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Restaurant Interior"></div>
+                <div class="gallery-item item-tall"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Food 3"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80" alt="Chef"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=600&q=80" alt="Drinks"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reservation" class="reservation-section section-padding">
+        <div class="container">
+            <div class="reservation-box glass-card">
+                <div class="res-info-side">
+                    <span class="section-tag">მაგიდის დაჯავშნა</span>
+                    <h2>დაგეგმეთ <br><span class="gold-text">საღამო ჩვენთან</span></h2>
+                    <p>გთხოვთ, წინასწარ შეავსოთ ფორმა სასურველი მაგიდის დასაჯავშნად. ავტომატური სისტემა მომენტალურად დაადასტურებს თქვენს მოთხოვნას.</p>
+                    <div class="res-contact-details">
+                        <div class="r-info"><i class="fas fa-phone-alt"></i> <span>+995 599 00 00 00</span></div>
+                        <div class="r-info"><i class="fas fa-envelope"></i> <span>info@khinklisgemoplus.ge</span></div>
+                    </div>
+                </div>
+                <div class="res-form-side">
+                    <form id="reservation-form" onsubmit="handleReservationSubmit(event)">
+                        <div class="form-row">
+                            <div class="form-control-group">
+                                <label for="res-name">სახელი, გვარი</label>
+                                <input type="text" id="res-name" required placeholder="გიორგი კალანდაძე">
+                            </div>
+                            <div class="form-control-group">
+                                <label for="res-phone">ტელეფონი</label>
+                                <input type="tel" id="res-phone" required placeholder="5XX XX XX XX">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-control-group">
+                                <label for="res-date">თარიღი</label>
+                                <input type="date" id="res-date" required>
+                            </div>
+                            <div class="form-control-group">
+                                <label for="res-time">დრო</label>
+                                <input type="time" id="res-time" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-control-group">
+                                <label for="res-guests">სტუმრების რაოდენობა</label>
+                                <select id="res-guests" required>
+                                    <option value="1">1 პერსონა</option>
+                                    <option value="2" selected>2 პერსონა</option>
+                                    <option value="4">4 პერსონა</option>
+                                    <option value="6">6 პერსონა</option>
+                                    <option value="10+">10+ (კორპორატიული)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-gold btn-full">ჯავშნის გაგზავნა</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials-section section-padding">
+        <div class="container">
+            <div class="section-header-center">
+                <span class="section-tag">სტუმრების აზრი</span>
+                <h2 class="section-title">რას ამბობენ <span class="gold-text">ჩვენზე?</span></h2>
+            </div>
+            <div class="testimonials-slider" id="testimonials-container">
+                </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section section-padding">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-form-wrapper glass-card">
+                    <h3>მოგვწერეთ</h3>
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                        <div class="form-control-group">
+                            <input type="text" id="cont-name" placeholder="თქვენი სახელი" required>
+                        </div>
+                        <div class="form-control-group">
+                            <input type="email" id="cont-email" placeholder="ელ-ფოსტა" required>
+                        </div>
+                        <div class="form-control-group">
+                            <textarea id="cont-msg" placeholder="თქვენი შეტყობინება..." rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-gold">გაგზავნა</button>
+                    </form>
+                </div>
+                <div class="contact-map-wrapper glass-card">
+                    <div class="map-info-overlay">
+                        <h4>ხინკლის გემო პლუსი</h4>
+                        <p><i class="fas fa-map-marker-alt"></i> ბათუმი, შოთა რუსთაველის გამზირი 24</p>
+                        <p><i class="fas fa-clock"></i> ყოველდღე: 10:00 - 02:00</p>
+                    </div>
+                    <div class="mock-map">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>ბათუმის ინტერაქტიული რუკა</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3>ხინკლის გემო <span>პლუსი</span></h3>
+                <p>უმაღლესი კლასის ქართული რესტორანი ბათუმში. საუკეთესო გასტრონომიული გამოცდილება.</p>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>ნავიგაცია</h4>
+                <ul>
+                    <li><a href="#home">მთავარი</a></li>
+                    <li><a href="#about">ჩვენს შესახებ</a></li>
+                    <li><a href="#menu">მენიუ</a></li>
+                    <li><a href="#reservation">ჯავშანი</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4>სიახლეების გამოწერა</h4>
+                <p>მიიღეთ ინფორმაცია სპეციალური ფასდაკლებებისა და ახალი კერძების შესახებ.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="თქვენი ელ-ფოსტა">
+                    <button class="btn btn-gold" onclick="showToast('გმადლობთ გამოწერისთვის!', 'success')"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ხინკლის გემო პლუსი. ყველა უფლება დაცულია. დამზადებულია პრემიუმ სტანდარტებით.</p>
+        </div>
+    </footer>
+
+    <div class="cart-sidebar-overlay" id="cart-sidebar-overlay" onclick="toggleCartSidebar()"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-sidebar-header">
+            <h3>შესყიდვების <span>კალათა</span></h3>
+            <i class="fas fa-times close-sidebar-btn" onclick="toggleCartSidebar()"></i>
+        </div>
+        <div class="cart-sidebar-body" id="cart-sidebar-items">
+            </div>
+        <div class="cart-sidebar-footer">
+            <div class="cart-total-row">
+                <span>ჯამური თანხა:</span>
+                <span id="cart-total-amount">0.00 ₾</span>
+            </div>
+            <button class="btn btn-gold btn-full" onclick="openCheckoutPage()">შეკვეთის გაფორმება</button>
+        </div>
+    </div>
+
+    <div class="modal-wrapper" id="favorites-modal">
+        <div class="modal-backdrop" onclick="toggleFavoritesModal()"></div>
+        <div class="modal-box glass-card large-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-heart gold-text"></i> თქვენი რჩეული <span>კერძები</span></h3>
+                <i class="fas fa-times modal-close-btn" onclick="toggleFavoritesModal()"></i>
+            </div>
+            <div class="modal-body" id="favorites-modal-body">
+                </div>
+        </div>
+    </div>
+
+    <div class="modal-wrapper" id="checkout-modal">
+        <div class="modal-backdrop" onclick="closeCheckoutPage()"></div>
+        <div class="modal-box glass-card checkout-modal-box">
+            <div class="modal-header">
+                <h3><i class="fas fa-shopping-cart gold-text"></i> შეკვეთის <span>გაფორმება</span></h3>
+                <i class="fas fa-times modal-close-btn" onclick="closeCheckoutPage()"></i>
+            </div>
+            <div class="modal-body checkout-grid">
+                <div class="checkout-form-side">
+                    <form id="checkout-main-form" onsubmit="submitFinalOrder(event)">
+                        <div class="form-control-group">
+                            <label>მიმღების სახელი</label>
+                            <input type="text" id="chk-name" required placeholder="ლევან ბერიძე">
+                        </div>
+                        <div class="form-control-group">
+                            <label>ტელეფონის ნომერი</label>
+                            <input type="tel" id="chk-phone" required placeholder="5XX XX XX XX">
+                        </div>
+                        <div class="form-control-group">
+                            <label>მიწოდების მისამართი (ბათუმი)</label>
+                            <input type="text" id="chk-address" required placeholder="გორგილაძის ქუჩა N45, ბინა 12">
+                        </div>
+                        <div class="form-control-group">
+                            <label>გადახდის მეთოდი</label>
+                            <select id="chk-payment">
+                                <option value="cash">ნაღდი ანგარიშსწორება კურიერთან</option>
+                                <option value="card_terminal">ბარათით გადახდა ტერმინალით</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-gold btn-full">შეკვეთის დადასტურება</button>
+                    </form>
+                </div>
+                <div class="checkout-summary-side glass-card">
+                    <h4>შეკვეთის შეჯამება</h4>
+                    <div id="checkout-summary-items"></div>
+                    <hr class="modal-divider">
+                    <div class="summary-total-row">
+                        <span>სულ გადასახდელი:</span>
+                        <span id="checkout-summary-total">0.00 ₾</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-wrapper" id="admin-login-modal">
+        <div class="modal-backdrop" onclick="closeAdminModal()"></div>
+        <div class="modal-box glass-card small-modal animate-scale">
+            <div class="modal-header">
+                <h3>ადმინისტრატორის <span>ავტორიზაცია</span></h3>
+                <i class="fas fa-times modal-close-btn" onclick="closeAdminModal()"></i>
+            </div>
+            <div class="modal-body">
+                <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+                    <div class="form-control-group">
+                        <label>მომხმარებელი</label>
+                        <input type="text" id="admin-username" required placeholder="admin" autocomplete="username">
+                    </div>
+                    <div class="form-control-group">
+                        <label>პაროლი</label>
+                        <input type="password" id="admin-password" required placeholder="••••••••" autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-gold btn-full">შესვლა</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-dashboard-layout" id="admin-dashboard-view">
+        <aside class="admin-aside">
+            <div class="admin-aside-brand">
+                <h3>პლუს <span>პანელი</span></h3>
+                <span class="admin-role-badge">Super Admin</span>
+            </div>
+            <nav class="admin-aside-nav">
+                <ul>
+                    <li class="admin-nav-item active" onclick="switchAdminSection('dashboard', this)">
+                        <i class="fas fa-chart-line"></i> <span>ანალიტიკა</span>
+                    </li>
+                    <li class="admin-nav-item" onclick="switchAdminSection('products', this)">
+                        <i class="fas fa-utensils"></i> <span>პროდუქტები</span>
+                    </li>
+                    <li class="admin-nav-item" onclick="switchAdminSection('orders', this)">
+                        <i class="fas fa-shopping-basket"></i> <span>შეკვეთები</span>
+                    </li>
+                    <li class="admin-nav-item" onclick="switchAdminSection('customers', this)">
+                        <i class="fas fa-users"></i> <span>მომხმარებლები</span>
+                    </li>
+                    <li class="admin-nav-item" onclick="switchAdminSection('reservations', this)">
+                        <i class="fas fa-calendar-check"></i> <span>ჯავშნები</span>
+                    </li>
+                </ul>
+            </nav>
+            <div class="admin-aside-footer">
+                <button class="btn btn-outline btn-full" onclick="logoutAdmin()"><i class="fas fa-sign-out-alt"></i> გამოსვლა</button>
+            </div>
+        </aside>
+
+        <main class="admin-main-viewport">
+            <header class="admin-main-header">
+                <div class="admin-header-title">
+                    <h2 id="admin-current-section-title">მართვის პანელი / ანალიტიკა</h2>
+                </div>
+                <div class="admin-header-profile">
+                    <span>მოგესალმებით, <strong>ადმინისტრატორი</strong></span>
+                    <div class="avatar"><i class="fas fa-user-shield"></i></div>
+                </div>
+            </header>
+
+            <div class="admin-sections-container">
+                
+                <section id="admin-sec-dashboard" class="admin-section-content active-section">
+                    <div class="stats-cards-grid">
+                        <div class="stat-card glass-card">
+                            <div class="stat-card-icon"><i class="fas fa-dollar-sign"></i></div>
+                            <div class="stat-card-data">
+                                <span>მთლიანი შემოსავალი</span>
+                                <h3 id="stat-total-revenue">0.00 ₾</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-card-icon"><i class="fas fa-box"></i></div>
+                            <div class="stat-card-data">
+                                <span>სულ შეკვეთები</span>
+                                <h3 id="stat-total-orders">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-card-icon"><i class="fas fa-users"></i></div>
+                            <div class="stat-card-data">
+                                <span>აქტიური კლიენტები</span>
+                                <h3 id="stat-total-customers">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-card-icon"><i class="fas fa-calendar-alt"></i></div>
+                            <div class="stat-card-data">
+                                <span>მიღებული ჯავშნები</span>
+                                <h3 id="stat-total-reservations">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-charts-wrapper">
+                        <div class="chart-box glass-card">
+                            <h4>გაყიდვების დინამიკა (ბოლო შეკვეთები)</h4>
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="admin-sec-products" class="admin-section-content">
+                    <div class="admin-crud-split">
+                        <div class="crud-form-side glass-card">
+                            <h4 id="product-form-title">ახალი კერძის დამატება</h4>
+                            <form id="admin-product-form" onsubmit="handleProductFormSubmit(event)">
+                                <input type="hidden" id="edit-product-id" value="">
+                                <div class="form-control-group">
+                                    <label>კერძის დასახელება</label>
+                                    <input type="text" id="adm-p-name" required placeholder="მაგ: მეგრული ხაჭაპური">
+                                </div>
+                                <div class="form-control-group">
+                                    <label>კატეგორია</label>
+                                    <select id="adm-p-category" required>
+                                        <option value="ხინკალი">ხინკალი</option>
+                                        <option value="ხაჭაპური">ხაჭაპური</option>
+                                        <option value="მწვადი">მწვადი</option>
+                                        <option value="სალათები">სალათები</option>
+                                        <option value="დესერტები">დესერტები</option>
+                                        <option value="სასმელები">სასმელები</option>
+                                    </select>
+                                </div>
+                                <div class="form-control-group">
+                                    <label>ფასი (₾)</label>
+                                    <input type="number" step="0.01" id="adm-p-price" required placeholder="15.00">
+                                </div>
+                                <div class="form-control-group">
+                                    <label>სურათის ბმული (URL)</label>
+                                    <input type="url" id="adm-p-image" required placeholder="https://example.com/image.jpg">
+                                </div>
+                                <div class="form-control-group">
+                                    <label>მოკლე აღწერა</label>
+                                    <textarea id="adm-p-desc" required placeholder="ინგრედიენტები და მომზადების წესი..." rows="3"></textarea>
+                                </div>
+                                <div class="crud-form-buttons">
+                                    <button type="submit" class="btn btn-gold" id="btn-submit-product">შენახვა</button>
+                                    <button type="button" class="btn btn-outline" onclick="resetProductForm()">გაუქმება</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="crud-table-side glass-card">
+                            <h4>არსებული პროდუქტები</h4>
+                            <div class="table-responsive">
+                                <table class="admin-data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>სურათი</th>
+                                            <th>დასახელება</th>
+                                            <th>კატეგორია</th>
+                                            <th>ფასი</th>
+                                            <th>მოქმედება</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-products-table-body">
+                                        </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="admin-sec-orders" class="admin-section-content">
+                    <div class="glass-card">
+                        <h4>შემოსული შეკვეთების მართვა</h4>
+                        <div class="table-responsive">
+                            <table class="admin-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>კლიენტი</th>
+                                        <th>მისამართი</th>
+                                        <th>თანხა</th>
+                                        <th>სტატუსი</th>
+                                        <th>მოქმედება</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-orders-table-body">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="admin-sec-customers" class="admin-section-content">
+                    <div class="glass-card">
+                        <h4>მომხმარებელთა ბაზა (ლოგები)</h4>
+                        <div class="table-responsive">
+                            <table class="admin-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>სახელი</th>
+                                        <th>ტელეფონი</th>
+                                        <th>ბოლო აქტივობა</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-customers-table-body">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="admin-sec-reservations" class="admin-section-content">
+                    <div class="glass-card">
+                        <h4>მაგიდების ჯავშნების სია</h4>
+                        <div class="table-responsive">
+                            <table class="admin-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>კლიენტი</th>
+                                        <th>ტელეფონი</th>
+                                        <th>თარიღი</th>
+                                        <th>დრო</th>
+                                        <th>პერსონა</th>
+                                        <th>მოქმედება</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-reservations-table-body">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
